@@ -16,7 +16,7 @@ export const convertBufferToString = (req: Request) =>
 
 const storage = multer.memoryStorage();
 
-export const multerConfig = multer({ storage }).single("avatar");
+export const multerConfig = multer({ storage }).single("image");
 
 export const cloudinaryConfig = (
   req: Request,

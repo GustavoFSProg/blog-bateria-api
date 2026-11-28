@@ -2,6 +2,7 @@ import { Request, Response, Router } from "express";
 import AdminController from "./Controllers/AdminController";
 import { multerConfig } from "./config/uploader";
 import PostController from "./Controllers/PostController";
+import { multerConfigAdmin } from "./config/uploader-admin";
 
 const routes = Router();
 
@@ -10,7 +11,7 @@ routes.get("/", (req: Request, res: Response) => {
 });
 
 // Admin Routes
-routes.post("/create-admin", multerConfig, AdminController.CreateAdmin);
+routes.post("/create-admin", multerConfigAdmin, AdminController.CreateAdmin);
 routes.get("/get-admins", AdminController.GetAdmin);
 routes.post("/login", AdminController.Login);
 

@@ -30,8 +30,8 @@ async function CreatePost(req: Request, res: Response) {
         image: secure_url,
         text: req.body.text,
         description: req.body.text,
-        likes: req.body.likes,
-        views: req.body.views,
+        // likes: req.body.likes,
+        // views: req.body.views,
       },
     });
 
