@@ -3,6 +3,7 @@ import AdminController from "./Controllers/AdminController";
 import { multerConfig } from "./config/uploader";
 import PostController from "./Controllers/PostController";
 import { multerConfigAdmin } from "./config/uploader-admin";
+import { isAuthorized } from "./authorize";
 
 const routes = Router();
 
@@ -18,6 +19,7 @@ routes.post("/login", AdminController.Login);
 // posts
 routes.post("/create-post", multerConfig, PostController.CreatePost);
 routes.get("/get-posts", PostController.GetPosts);
+// routes.post("/auth/:token", PostController.isAuthorized);
 routes.get("/get-one-post/:id", PostController.GetOnePost);
 routes.put("/likes/:id", PostController.Likes);
 routes.put("/views/:id", PostController.Views);
