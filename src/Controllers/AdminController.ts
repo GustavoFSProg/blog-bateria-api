@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { PrismaClient } from "../generated/prisma/client";
 import { convertBufferToString, uploader } from "../config/uploader";
 import md5 from "md5";
-import { generateToken } from "../token";
+import { generateToken, verifyToken } from "../token";
 
 var cloudinary = require("cloudinary");
 
@@ -61,6 +61,26 @@ async function GetAdmin(req: Request, res: Response) {
   }
 }
 
+async function Validacao(req: Request, res: Response, next: any) {
+  try {
+    const data = req.body.token;
+
+    // console.log("Token recebido:", data);
+
+    if (!data) return res.status(401).send({ error: "Not authorized" });
+
+    const { error, decode }: any = await verifyToken(data);
+
+    if (error) return res.status(401).send({ error: "Invalid token" });
+    // req.body.currentUser = await getCurrentUser(decode.email)
+    // return next();
+
+    return res.status(200).json(data);
+  } catch (error) {
+    return res.status(400).json(error);
+  }
+}
+
 async function Login(req: Request, res: Response) {
   try {
     const data = await prismaDB.admin.findUnique({
@@ -91,4 +111,4 @@ async function Login(req: Request, res: Response) {
   }
 }
 
-export default { CreateAdmin, GetAdmin, Login };
+export default { CreateAdmin, GetAdmin, Login, Validacao };

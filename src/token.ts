@@ -27,10 +27,10 @@ export async function generateToken(dados: any) {
 //   return jwt.decode(token,  process.env.SECRET as string & { asBytes: true }))
 // }
 
-export async function verifyToken(token: any) {
+export async function verifyToken(data: any) {
   return (
     jwt.verify(
-      token,
+      data,
       process.env.SECRET as string & { asBytes: true },
     ) as String,
     (error: any, decode: any) => {

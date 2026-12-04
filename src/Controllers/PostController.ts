@@ -8,6 +8,25 @@ var cloudinary = require("cloudinary");
 
 const prismaDB = new PrismaClient();
 
+import { verifyToken } from "../token";
+
+// eslint-disable-next-line import/prefer-default-export
+async function isAuthorized(req: Request, res: Response, next: any) {
+  const token = req.body.token || req.headers["token"] || req.params.token;
+
+  console.log("Token recebido:", token);
+
+  // if (!token) return res.status(401).send({ error: "Not authorized" });
+
+  // const { error, decode }: any = await verifyToken(token);
+
+  // if (error) return res.status(401).send({ error: "Invalid token" });
+  // // req.body.currentUser = await getCurrentUser(decode.email)
+  // return next();
+
+  return token;
+}
+
 async function CreatePost(req: Request, res: Response) {
   try {
     cloudinary.config({
@@ -47,11 +66,11 @@ async function CreatePost(req: Request, res: Response) {
 
 async function GetPosts(req: Request, res: Response) {
   try {
-    const data = await prismaDB.posts.findMany({
+    const dados = await prismaDB.posts.findMany({
       orderBy: { createdAt: "desc" },
     });
 
-    return res.status(201).json(data);
+    return res.status(201).json(dados);
   } catch (error) {
     return res.status(201).json({ message: "ERRO!!", error });
   }
@@ -123,4 +142,4 @@ async function Views(req: Request, res: Response) {
   }
 }
 
-export default { CreatePost, GetOnePost, GetPosts, Likes, Views };
+export default { CreatePost, GetOnePost, GetPosts, Likes, Views, isAuthorized };
